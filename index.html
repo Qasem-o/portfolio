@@ -129,6 +129,14 @@
 
   /* ---------- projects ---------- */
   .projects{display:grid; gap:18px}
+  .projects[hidden]{display:none}
+  .more-btn{
+    justify-self:center; margin-top:8px; padding:14px 28px; font-family:inherit; font-size:15.5px; font-weight:700;
+    cursor:pointer; box-shadow:0 0 0 5px var(--accent-soft), var(--shadow);
+  }
+  .more-btn:focus-visible{outline:2px solid var(--text); outline-offset:3px}
+  .more-btn svg{transition:transform .2s}
+  .more-btn[aria-expanded="true"] svg{transform:rotate(180deg)}
   .card{
     background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
     padding:24px; box-shadow:var(--shadow); transition:border-color .18s, transform .18s;
@@ -218,6 +226,7 @@
   footer{padding:34px 0 46px; border-top:1px solid var(--line); color:var(--faint); font-size:13.5px}
   .foot-inner{display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap}
 </style>
+<noscript><style>.projects[hidden]{display:grid} .more-btn{display:none}</style></noscript>
 </head>
 <body>
 
@@ -304,6 +313,8 @@
           </a>
         </div>
       </article>
+
+      <div class="projects" id="moreProjects" hidden>
 
       <article class="card">
         <div class="card-top">
@@ -427,6 +438,12 @@
         </div>
       </article>
 
+      </div>
+
+      <button class="btn primary more-btn" id="moreBtn" type="button" aria-expanded="false" aria-controls="moreProjects">
+        <span id="moreLabel">Show 5 more projects</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
     </div>
   </div>
 </section>
@@ -603,6 +620,16 @@
       var next = current === 'dark' ? 'light' : 'dark';
       root.setAttribute('data-theme', next);
       try{ localStorage.setItem('theme', next); }catch(e){}
+    });
+
+    var more = document.getElementById('moreProjects');
+    var moreBtn = document.getElementById('moreBtn');
+    moreBtn.addEventListener('click', function(){
+      var open = more.hidden;
+      more.hidden = !open;
+      moreBtn.setAttribute('aria-expanded', String(open));
+      document.getElementById('moreLabel').textContent = open ? 'Show fewer projects' : 'Show ' + more.children.length + ' more projects';
+      if(!open) moreBtn.scrollIntoView({block:'center'});
     });
 
     document.getElementById('yr').textContent = new Date().getFullYear();
